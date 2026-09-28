@@ -79,8 +79,6 @@ The harness reports **hit rate @ k** for BM25-only vs dense-only vs hybrid (so t
 
 The recommended mode is **bring-your-own-key (BYOK)**: enter your OpenRouter key in the app's UI. It is stored in `localStorage` in your browser and sent only to OpenRouter.
 
-⚠️ **Do not ship a hosted build with your own key in `.env`.** Any `VITE_`-prefixed variable is inlined into the client bundle at build time, so a deployed build exposes the key to anyone who views the JS, and they can drain your credits. The `.env` path exists only for local development. For a public deployment, put the key behind a small serverless proxy (e.g. a Vercel edge function) that holds it server-side and rate-limits requests, and point the client at that proxy instead.
-
 ## Quick start
 
 **Prerequisites:** Node.js 18+ and an [OpenRouter API key](https://openrouter.ai/keys).
