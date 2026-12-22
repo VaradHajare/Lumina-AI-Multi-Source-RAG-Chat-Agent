@@ -4,14 +4,14 @@
 const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 const ALLOWED_MODELS = new Set([
-  'google/gemini-2.5-flash',
   'openai/gpt-4o-mini',
+  'google/gemini-3.8-flash',
   'openai/gpt-4o',
-  'anthropic/claude-3.5-sonnet',
+  'anthropic/claude-sonnet-4.6',
   'meta-llama/llama-3.3-70b-instruct',
 ]);
 
-const DEFAULT_MODEL = 'google/gemini-2.5-flash';
+const DEFAULT_MODEL = 'openai/gpt-4o-mini';
 const MAX_TOKENS_CAP = 4096;
 
 export async function POST(request) {

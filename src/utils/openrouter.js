@@ -11,8 +11,8 @@ export function isServerProxyKey(apiKey) {
   return apiKey === SERVER_PROXY_KEY;
 }
 
-/** Long-context analysis + structured JSON; strong reasoning for RAG answers. */
-export const CHAT_MODEL = 'google/gemini-2.5-flash';
+/** Fast, reliable default chat model for analysis, RAG answers, and Study Studio. */
+export const CHAT_MODEL = 'openai/gpt-4o-mini';
 
 /** OpenAI embeddings via OpenRouter — standard for semantic retrieval. */
 export const EMBED_MODEL = 'openai/text-embedding-3-small';
