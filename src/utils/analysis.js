@@ -19,11 +19,15 @@ let pdfjsPromise = null;
 function loadPdfjs() {
   if (!pdfjsPromise) {
     pdfjsPromise = (async () => {
-      const pdfjsLib = await import('pdfjs-dist/build/pdf');
-      const workerUrl = (await import('pdfjs-dist/build/pdf.worker.min.js?url')).default;
-      pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+      const mod = await import('pdfjs-dist/build/pdf');
+      const pdfjsLib = mod.getDocument ? mod : mod.default;
+      const base = import.meta.env.BASE_URL || '/';
+      pdfjsLib.GlobalWorkerOptions.workerSrc = `${base.replace(/\/?$/, '/')}pdf.worker.min.js`;
       return pdfjsLib;
-    })();
+    })().catch((err) => {
+      pdfjsPromise = null;
+      throw err;
+    });
   }
   return pdfjsPromise;
 }
