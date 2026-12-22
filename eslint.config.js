@@ -42,9 +42,9 @@ export default [
     },
   },
 
-  // Node scripts (eval harness).
+  // Node scripts (eval harness & Vercel serverless functions).
   {
-    files: ['eval/**/*.js'],
+    files: ['eval/**/*.js', 'api/**/*.js'],
     ...js.configs.recommended,
     languageOptions: {
       ecmaVersion: 2022,

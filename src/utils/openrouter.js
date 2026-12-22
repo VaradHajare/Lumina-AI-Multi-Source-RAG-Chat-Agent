@@ -4,6 +4,13 @@
 
 export const OPENROUTER_BASE = 'https://openrouter.ai/api/v1';
 
+/** Sentinel apiKey value used when requests are proxied through /api/* on the server. */
+export const SERVER_PROXY_KEY = '__server_proxy__';
+
+export function isServerProxyKey(apiKey) {
+  return apiKey === SERVER_PROXY_KEY;
+}
+
 /** Long-context analysis + structured JSON; strong reasoning for RAG answers. */
 export const CHAT_MODEL = 'google/gemini-2.5-flash';
 
@@ -71,11 +78,12 @@ async function fetchWithRetry(url, init, { signal } = {}) {
 }
 
 export async function chatCompletion(apiKey, body, { signal } = {}) {
+  const useProxy = isServerProxyKey(apiKey);
   const response = await fetchWithRetry(
-    `${OPENROUTER_BASE}/chat/completions`,
+    useProxy ? '/api/chat' : `${OPENROUTER_BASE}/chat/completions`,
     {
       method: 'POST',
-      headers: openRouterHeaders(apiKey),
+      headers: useProxy ? { 'Content-Type': 'application/json' } : openRouterHeaders(apiKey),
       body: JSON.stringify(body),
     },
     { signal }
@@ -96,11 +104,12 @@ export async function chatCompletion(apiKey, body, { signal } = {}) {
  * complete answer. Pass an AbortSignal to allow the user to stop generation.
  */
 export async function streamChatCompletion(apiKey, body, { onToken, signal } = {}) {
+  const useProxy = isServerProxyKey(apiKey);
   const response = await fetchWithRetry(
-    `${OPENROUTER_BASE}/chat/completions`,
+    useProxy ? '/api/chat' : `${OPENROUTER_BASE}/chat/completions`,
     {
       method: 'POST',
-      headers: openRouterHeaders(apiKey),
+      headers: useProxy ? { 'Content-Type': 'application/json' } : openRouterHeaders(apiKey),
       body: JSON.stringify({ ...body, stream: true }),
     },
     { signal }
@@ -168,11 +177,12 @@ export async function createEmbeddings(apiKey, input, { signal } = {}) {
   const texts = Array.isArray(input) ? input : [input];
   if (!texts.length) return [];
 
+  const useProxy = isServerProxyKey(apiKey);
   const response = await fetchWithRetry(
-    `${OPENROUTER_BASE}/embeddings`,
+    useProxy ? '/api/embeddings' : `${OPENROUTER_BASE}/embeddings`,
     {
       method: 'POST',
-      headers: openRouterHeaders(apiKey),
+      headers: useProxy ? { 'Content-Type': 'application/json' } : openRouterHeaders(apiKey),
       body: JSON.stringify({
         model: EMBED_MODEL,
         input: texts,
